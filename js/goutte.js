@@ -9,7 +9,7 @@
   const ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
   const KEY = 'v3uv3-goutte';
   // Un seul gagnant : dès que le premier a réclamé sa session, passer à false et republier (la goutte ne tombe plus pour personne).
-  const OUVERT = true;
+  const OUVERT = false; // fermé le 06/12/2026 : goutte gagnée le 03/12
   const FIRST = [15000, 25000], NEXT = [35000, 60000]; // délai avant la 1re goutte, puis entre deux gouttes (ms)
 
   const T = {
