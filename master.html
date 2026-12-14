@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>V3UV3 MASTER · plugin de mastering dessiné à la main</title>
 <link rel="canonical" href="https://v3uv3.com/master">
-<meta name="description" content="V3UV3 MASTER : plugin de mastering en sept modules, avec réglage automatique, dessiné à la main. VST3 et AU, macOS et Windows. Essai gratuit 24 heures.">
+<meta name="description" content="V3UV3 MASTER : plugin de mastering en sept modules, avec réglage automatique, dessiné à la main. VST3 et AU, macOS et Windows. Essai gratuit 10 jours.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="V3UV3 MASTER · Fait main. Sonne pro.">
 <meta property="og:description" content="Le plugin de mastering dessiné à la main. Sept modules, un bouton AUTO, une référence à glisser, un limiteur true peak.">
@@ -204,6 +204,14 @@ h3 { font-size: 30px; }
 .price .amount .eur { font-family: var(--text); font-size: 40px; }
 .price .per { font-family: var(--hand); font-size: 26px; color: var(--pencil); }
 .price .btn { justify-self: start; }
+/* Offre de Noël : disparaît seule le 01/01/2027 */
+.xmas-after { display: none; }
+html.xmas-over .xmas-only { display: none !important; }
+html.xmas-over .xmas-after { display: inline; }
+.price.xmas { position: relative; }
+.xmas-hat { position: absolute; top: -38px; right: -20px; width: 92px; transform: rotate(18deg); pointer-events: none; }
+.xmas-tag { font-family: var(--hand); font-size: 26px; color: #d62b3a; line-height: 1; }
+.price .amount s.old { font-size: .55em; color: var(--pencil); text-decoration-thickness: 3px; margin-right: 6px; }
 .trial { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 
 /* ---------- back to the site ---------- */
@@ -246,6 +254,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
   .soon{display:inline-flex;align-items:center;gap:8px;font-family:"V3UV3 Hand","Nunito",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;color:#fff;background:var(--acc,#E5322D);padding:7px 16px;border-radius:999px;margin:0 0 14px}
 </style>
 
+<script>if(Date.now()>=Date.parse("2027-01-01T00:00:00+01:00"))document.documentElement.classList.add("xmas-over")</script>
 </head>
 <body style="margin:0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -271,7 +280,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
     <div class="tagline">Fait main. Sonne pro.</div>
     <p class="lede">Une chaîne de mastering complète en sept modules, avec un réglage automatique qui amène ton morceau au volume que tu choisis. Toute l'interface est dessinée au stylo, sur papier, jusqu'aux lettres.</p>
     <div class="actions">
-      <a class="btn pen solid" href="https://v3uv3-prodution.moonbase.sh/download/v3uv3-master">ESSAI GRATUIT 24 HEURES</a>
+      <a class="btn pen solid" href="https://v3uv3-prodution.moonbase.sh/download/v3uv3-master">ESSAI GRATUIT 10 JOURS</a>
       <a class="btn pen" href="#prix">VOIR LES PRIX</a>
     </div>
     <div class="formats"><span>VST3 - AU</span><span>MACOS (APPLE SILICON ET INTEL)</span><span>WINDOWS</span></div>
@@ -511,7 +520,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
       <dt>LATENCE</dt><dd>2,5 ms (121 échantillons à 48 kHz), compensée automatiquement par ton logiciel</dd>
       <dt>FENETRE</dt><dd>Redimensionnable de 60 à 200 %, taille gardée dans ton projet</dd>
       <dt>ACTIVATION</dt><dd>2 ordinateurs par licence. Activation en un clic depuis le plugin, aussi possible hors ligne</dd>
-      <dt>ESSAI</dt><dd>24 heures, plugin complet, sans créer de compte</dd>
+      <dt>ESSAI</dt><dd>10 jours, plugin complet, sans créer de compte</dd>
       <dt>SUR MAC</dt><dd>Version pas encore signée chez Apple : macOS te demande d'autoriser l'installeur une fois. <a href="installer-mac.html">Le guide en 4 étapes</a></dd>
       <dt>SANS LICENCE</dt><dd>Le son passe intact, ton projet ne casse pas</dd>
     </dl>
@@ -524,10 +533,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
       <h2>PRIX</h2>
     </header>
     <div class="prices">
-      <div class="price pen">
+      <div class="price pen xmas">
+        <svg class="xmas-hat xmas-only" viewBox="0 0 80 64" aria-hidden="true"><path d="M10 50 C16 30 30 12 50 9 C62 7 68 17 66 29 C62 22 55 21 51 25 C46 31 47 42 47 50 Z" fill="#d62b3a" stroke="#161514" stroke-width="2.4" stroke-linejoin="round" filter="url(#wobble)"/><rect x="5" y="45" width="48" height="14" rx="7" fill="#fff" stroke="#161514" stroke-width="2.4" filter="url(#wobble)"/><circle cx="66" cy="31" r="7.5" fill="#fff" stroke="#161514" stroke-width="2.4" filter="url(#wobble)"/></svg>
+        <div class="xmas-tag xmas-only">OFFRE DE NOËL</div>
         <h3>ACHAT</h3>
-        <div class="amount">89 <span class="eur">€</span></div>
-        <div class="per">UNE FOIS</div>
+        <div class="amount"><span class="xmas-only"><s class="old">89</s> 69</span><span class="xmas-after">89</span> <span class="eur">€</span></div>
+        <div class="per">UNE FOIS<span class="xmas-only"> · JUSQU'AU 31 DÉCEMBRE</span></div>
         <p>La licence est à toi pour toujours.</p>
         <a class="btn pen solid" href="https://v3uv3-prodution.moonbase.sh/buy/v3uv3-master">ACHETER</a>
       </div>
@@ -540,7 +551,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10
       </div>
     </div>
     <div class="trial">
-      <a class="btn pen solid" href="https://v3uv3-prodution.moonbase.sh/download/v3uv3-master">ESSAI GRATUIT 24 HEURES</a>
+      <a class="btn pen solid" href="https://v3uv3-prodution.moonbase.sh/download/v3uv3-master">ESSAI GRATUIT 10 JOURS</a>
       <p class="note">Installe, ouvre le plugin dans ton logiciel, clique sur « Activer ». Pas de clé à taper.</p>
     </div>
     <div class="mac pen" role="note">
